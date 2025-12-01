@@ -1,0 +1,322 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Promise of Love & Apology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Styling for Modern Romantic Theme */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            /* Clean & Soothing Palette */
+            --soft-rose: #e8a87c; /* Muted Rose/Peach */
+            --deep-plum: #413c69; /* Deep Elegant Purple/Blue */
+            --light-cream: #f9f7f3; /* Off-White/Cream background */
+            --text-primary: #413c69; 
+            --card-base: #ffffff;
+            --shadow-subtle: rgba(65, 60, 105, 0.1);
+            --delete-color: #ef767a; /* Soft Red */
+            --sorry-color: #83b692; /* Muted Green/Teal */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            /* Clean Card Design */
+            background: var(--card-base);
+            border-radius: 20px; 
+            box-shadow: 0 15px 40px var(--shadow-subtle);
+            max-width: 600px; /* Slightly narrower for focus */
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        /* --- UPDATED HEADING STYLE (Poppins Bold with Subtle Gradient) --- */
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800; /* Extra Bold */
+            margin-bottom: 5px;
+
+            /* Subtle Gradient for elegance */
+            background: linear-gradient(45deg, var(--deep-plum), var(--soft-rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        /* --- List Styling (Cleaner Look) --- */
+
+        .sorry-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+
+        .sorry-list-item {
+            background: var(--card-base);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px; 
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee; /* Light Border */
+            border-left: 5px solid var(--soft-rose); /* Clean highlight */
+            cursor: default;
+            font-weight: 400;
+            position: relative; 
+            opacity: 0; 
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* --- Modern Hover Effect --- */
+        .sorry-list-item:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px var(--shadow-subtle); 
+            background-color: #fff; 
+            border-left: 5px solid var(--deep-plum); /* Highlight change on hover */
+        }
+
+        .sorry-content {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .apology-icon {
+            font-size: 1.2rem;
+            color: var(--soft-rose);
+            margin-right: 15px;
+        }
+        
+        .sorry-text {
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        /* --- Button Styling and Display --- */
+
+        .button-container {
+            display: flex;
+            gap: 8px;
+            opacity: 0; 
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            min-width: 150px; 
+            justify-content: flex-end;
+        }
+
+        .sorry-list-item:hover .button-container {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .action-button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px; /* Clean rectangular buttons */
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Delete Button Style */
+        .delete-btn {
+            background-color: var(--delete-color);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background-color: #d8696d;
+            box-shadow: 0 2px 5px rgba(239, 118, 122, 0.5);
+        }
+
+        /* Accept Button Style */
+        .sorry-btn {
+            background-color: var(--sorry-color);
+            color: white;
+        }
+
+        .sorry-btn:hover {
+            background-color: #6d997d;
+            box-shadow: 0 2px 5px rgba(131, 182, 146, 0.5);
+        }
+        
+        /* Accepted/Acknowledged State Style */
+        .accepted {
+            opacity: 0.7;
+            background-color: #f8fff9; 
+            border-left: 5px solid var(--sorry-color);
+        }
+
+        .accepted .sorry-text {
+            text-decoration: line-through;
+            color: #b3b3b3;
+            font-style: italic;
+        }
+
+        .accepted .apology-icon {
+            color: var(--sorry-color);
+        }
+
+        /* Note Box */
+        .note-box {
+            background-color: #e6e4f0; /* Light Purple/Gray */
+            color: var(--deep-plum);
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 0.9rem;
+            border: 1px dashed var(--deep-plum);
+            margin-top: 20px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sorry-list-item:nth-child(1) { animation-delay: 0.1s; }
+        .sorry-list-item:nth-child(2) { animation-delay: 0.2s; }
+        .sorry-list-item:nth-child(3) { animation-delay: 0.3s; }
+        .sorry-list-item:nth-child(4) { animation-delay: 0.4s; }
+        .sorry-list-item:nth-child(5) { animation-delay: 0.5s; }
+        .sorry-list-item:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">Sorry My Churail </h1>
+            <p class="subtitle">I'm dedicated to being better for you. Every day.</p>
+        </header>
+        
+        <ul id="sorry-list" class="sorry-list">
+            </ul>
+        
+        <div class="note-box">
+            <p>"Action expresses priorities. My priority is your happiness. Thank you for your forgiveness."</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for Content and Interactivity
+
+        let sorryItems = [
+            "Uss din jab maine aapki baat poori tarah nahi suni thi.",
+            "Woh chhoti si baat par gussa ho jaana, jo zaroori nahi thi.",
+            "Agar mere kisi mazak se aapko bura laga ho.",
+            "Jab maine aapki feelings ko theek se nahi samjha.",
+            "Agar main der se respond kiya ya aapko wait karaya.",
+            "Har woh lamha jismein main behtar shakhs ban sakta tha."
+        ];
+
+        const listElement = document.getElementById('sorry-list');
+
+        function renderList() {
+            listElement.innerHTML = '';
+            
+            sorryItems.forEach((text, index) => {
+                const listItem = document.createElement('li');
+                listItem.classList.add('sorry-list-item');
+                listItem.setAttribute('data-index', index);
+                
+                // Check if the item should be marked as accepted (if we were using localStorage)
+                // For this version, we will dynamically check the state in the button logic
+                
+                listItem.innerHTML = `
+                    <div class="sorry-content">
+                        <span class="apology-icon">🙏</span> 
+                        <span class="sorry-text">${text}</span>
+                    </div>
+                    <div class="button-container">
+                        <button class="action-button delete-btn" data-index="${index}">REMOVE</button>
+                        <button class="action-button sorry-btn" data-index="${index}">ACCEPT</button>
+                    </div>
+                `;
+                
+                listElement.appendChild(listItem);
+            });
+
+            attachButtonListeners();
+        }
+
+        function attachButtonListeners() {
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function(event) {
+                    event.stopPropagation(); 
+                    const index = parseInt(this.getAttribute('data-index'));
+                    
+                    if (confirm("Are you sure you want to remove this apology?")) {
+                        sorryItems.splice(index, 1); 
+                        renderList(); 
+                    }
+                });
+            });
+
+            document.querySelectorAll('.sorry-btn').forEach(button => {
+                button.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    const listItem = this.closest('.sorry-list-item');
+                    
+                    listItem.classList.toggle('accepted');
+                    
+                    const icon = listItem.querySelector('.apology-icon');
+                    if (listItem.classList.contains('accepted')) {
+                        icon.textContent = '✅'; 
+                        this.textContent = 'PROMISE KEPT';
+                        this.style.backgroundColor = '#4CAF50'; /* Bright green for final acceptance */
+                    } else {
+                        icon.textContent = '🙏';
+                        this.textContent = 'ACCEPT';
+                        this.style.backgroundColor = 'var(--sorry-color)';
+                    }
+                });
+            });
+        }
+
+        renderList();
+    </script>
+</body>
+</html>
